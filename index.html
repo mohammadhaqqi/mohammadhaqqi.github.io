@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Personal Website</title>
+  <meta name="description" content="Academic profile, CV, lectures and travel photography." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    // apply saved theme before paint
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand"><span class="brand-mark" data-bind="initials"></span><span data-bind="name"></span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#cv">CV</a>
+        <a href="#lectures">Lectures</a>
+        <a href="#travels">Travels</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">
+          <svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text reveal">
+          <p class="eyebrow" data-bind="affiliation"></p>
+          <h1 data-bind="name"></h1>
+          <p class="hero-role" data-bind="title"></p>
+          <p class="hero-tagline" data-bind="tagline"></p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" id="cvBtn" download>
+              <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+              Download CV
+            </a>
+            <a class="btn btn-ghost" href="#lectures">View Lectures</a>
+          </div>
+          <div class="socials" id="socials"></div>
+        </div>
+        <div class="hero-photo reveal">
+          <div class="photo-frame">
+            <img id="profilePhoto" alt="Portrait" />
+            <div class="photo-fallback" data-bind="initials"></div>
+          </div>
+          <div class="photo-badge"><span class="dot"></span><span data-bind="location"></span></div>
+        </div>
+      </div>
+      <div class="container stats reveal" id="stats"></div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="container two-col">
+        <div class="section-head reveal">
+          <span class="section-num">01</span>
+          <h2>About</h2>
+        </div>
+        <div class="reveal">
+          <div class="prose" id="aboutText"></div>
+          <h3 class="mini-title">Research interests</h3>
+          <div class="chips" id="interests"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CV ============ -->
+    <section class="section alt" id="cv">
+      <div class="container">
+        <div class="section-head row reveal">
+          <div><span class="section-num">02</span><h2>Curriculum Vitae</h2></div>
+          <a class="btn btn-ghost small" id="cvBtn2" download>Full CV (PDF)</a>
+        </div>
+
+        <div class="cv-grid">
+          <div class="reveal">
+            <h3 class="col-title">Experience</h3>
+            <ol class="timeline" id="experience"></ol>
+          </div>
+          <div class="reveal">
+            <h3 class="col-title">Education</h3>
+            <ol class="timeline" id="education"></ol>
+          </div>
+        </div>
+
+        <div class="cv-grid lower">
+          <div class="reveal">
+            <h3 class="col-title">Publications</h3>
+            <ul class="pubs" id="publications"></ul>
+          </div>
+          <div class="reveal">
+            <h3 class="col-title">Skills</h3>
+            <div id="skills"></div>
+            <h3 class="col-title spaced">Academic Honors</h3>
+            <ul class="awards" id="awards"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LECTURES ============ -->
+    <section class="section" id="lectures">
+      <div class="container">
+        <div class="section-head row reveal">
+          <div><span class="section-num">03</span><h2>Lectures &amp; Teaching</h2></div>
+          <div class="lecture-tools">
+            <div class="filters" id="lectureFilters"></div>
+            <label class="search">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+              <input id="lectureSearch" type="search" placeholder="Search courses…" />
+            </label>
+          </div>
+        </div>
+        <div class="lecture-grid" id="lectureGrid"></div>
+        <p class="empty" id="lectureEmpty" hidden>No courses match your search.</p>
+      </div>
+    </section>
+
+    <!-- ============ TRAVELS ============ -->
+    <section class="section alt" id="travels">
+      <div class="container">
+        <div class="section-head row reveal">
+          <div><span class="section-num">04</span><h2>Travels</h2></div>
+          <p class="section-sub">Albums from my travels — open an album to see all its photos.</p>
+        </div>
+        <div class="gallery" id="gallery"></div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <div class="container contact-box reveal">
+        <span class="section-num">05</span>
+        <h2>Let’s get in touch</h2>
+        <p>For collaborations, invited talks, supervision or student questions — feel free to reach out.</p>
+        <a class="btn btn-primary big" id="emailBtn"></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> <span data-bind="name"></span></span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" id="lbClose" aria-label="Close">×</button>
+    <button class="lb-nav prev" id="lbPrev" aria-label="Previous">‹</button>
+    <figure>
+      <div class="lb-media" id="lbMedia"></div>
+      <figcaption id="lbCaption"></figcaption>
+    </figure>
+    <button class="lb-nav next" id="lbNext" aria-label="Next">›</button>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
